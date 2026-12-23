@@ -2,13 +2,14 @@
 # -*- coding: utf-8 -*-
 """يبني نص الشرح الصوتي من صفحة الدرس نفسها: ٤ مقاطع على حدود الفقرات، كل مقطع ٩٠٠–١٠٠٠ حرف."""
 import re, sys, html, os, json
+from build import render_ayat
 
 ORD = {1:'الأول',2:'التاني',3:'التالت',4:'الرابع',5:'الخامس',6:'السادس',7:'السابع',8:'التامن',9:'التاسع',10:'العاشر',
  11:'الحادي عشر',12:'الاتناشر',13:'التلتاشر',14:'الأربعتاشر',15:'الخمستاشر',16:'الستاشر',17:'السبعتاشر',18:'التامنتاشر',
  19:'التاسعتاشر',20:'العشرين',21:'الواحد والعشرين',22:'الاتنين والعشرين',23:'التلاتة والعشرين',24:'الأربعة والعشرين',
  25:'الخمسة والعشرين',26:'الستة والعشرين',27:'السبعة والعشرين',28:'التمانية والعشرين',29:'التسعة والعشرين',30:'التلاتين'}
 
-def blocks(body):
+def blocks(body, with_aya=True):
     """يرجّع قطع نصية بالترتيب: عناوين، فقرات، عناصر قوائم، آيات، أحاديث، تعريفات."""
     out = []
     # الآيات والأحاديث: نأخذ نصها كما هو
@@ -18,6 +19,18 @@ def blocks(body):
         txt = re.sub(r'<[^>]+>', ' ', txt)
         txt = html.unescape(txt)
         txt = re.sub(r'\s+', ' ', txt).strip()
+        txt = re.sub(r'\uFD3F[^\uFD3E]*\uFD3E', ' . ', txt).strip()
+        if not with_aya and 'aya' in (m.group(0)[:40] or ''):
+            continue
+        if 'aya' in (m.group(0)[:40] or '') and len(txt) > 260:
+            # الآيات الطويلة: نقرأ أول آيتين بس في الصوت، والباقي في الشرح المكتوب
+            parts_ = txt.split(' . ')
+            keep, acc = [], 0
+            for pt in parts_:
+                if acc + len(pt) > 240:
+                    break
+                keep.append(pt); acc += len(pt) + 3
+            txt = ' . '.join(keep).strip()
         if txt:
             out.append(txt)
     return out
@@ -56,10 +69,9 @@ def split4(parts, lo=900, hi=1000):
         for i in range(k, n + 1):
             for j in range(k - 1, i):
                 seg = pre[i] - pre[j]
-                if seg > hi + 260:
-                    continue
+                over = max(0, seg - (hi + 120))
                 pen = 0.0 if cs[i-1][1] else PEN
-                cost = dp[k-1][j] + (seg - aim) ** 2 + pen
+                cost = dp[k-1][j] + (seg - aim) ** 2 + pen + 60.0 * over * over
                 if cost < dp[k][i]:
                     dp[k][i] = cost
                     cut[k][i] = j
@@ -72,8 +84,8 @@ def split4(parts, lo=900, hi=1000):
     return [' '.join(c[0] for c in cs[idx[k]:idx[k+1]]) for k in range(4)]
 
 def build(html_path, meta, out_path):
-    body = open(html_path, encoding='utf-8').read()
-    bs = blocks(body)
+    body = render_ayat(open(html_path, encoding='utf-8').read())
+    bs = blocks(body, meta.get('audio_aya', True))
     intro = 'الدرس %s في %s: %s.' % (ORD.get(meta.get('n'), meta.get('n')), meta.get('subject', ''), meta.get('title', ''))
     outro = 'وكده نكون خلصنا %s. راجع الدرس مكتوب، وحل الأسئلة الخمسة اللي تحت الشرح.' % meta.get('title', '')
     segs = split4(to_text(bs, intro, outro))
