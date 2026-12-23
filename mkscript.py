@@ -27,25 +27,28 @@ def to_text(bs, intro, outro):
     return parts
 
 def sentences(parts):
+    """جمل وفواصل: تقطيع أدق عند النقطة والفواصل، مع علامة لنهاية الجملة."""
     out = []
     for p in parts:
-        chunks = re.split(r'(?<=[.!؟؛:])\s+', p)
+        chunks = re.split(r'(?<=[.!؟؛:،])\s*', p)
         for c in chunks:
             c = c.strip()
             if c:
-                out.append(c)
+                out.append((c, c.endswith(('.', '!', '؟', ':', '؛'))))
     return out
 
 def split4(parts, lo=900, hi=1000):
-    ss = sentences(parts)
-    n = len(ss)
-    L = [len(x) + 1 for x in ss]
+    """توزيع على ٤ مقاطع: أقل انحراف عن المتوسط، مع تفضيل الوقوف عند نهاية جملة."""
+    cs = sentences(parts)
+    n = len(cs)
+    L = [len(c[0]) + 1 for c in cs]
     pre = [0]
     for x in L:
         pre.append(pre[-1] + x)
     total = pre[-1]
     aim = total / 4.0
     INF = float('inf')
+    PEN = 2500.0
     dp = [[INF] * (n + 1) for _ in range(5)]
     cut = [[0] * (n + 1) for _ in range(5)]
     dp[0][0] = 0
@@ -53,7 +56,10 @@ def split4(parts, lo=900, hi=1000):
         for i in range(k, n + 1):
             for j in range(k - 1, i):
                 seg = pre[i] - pre[j]
-                cost = dp[k-1][j] + (seg - aim) ** 2
+                if seg > hi + 260:
+                    continue
+                pen = 0.0 if cs[i-1][1] else PEN
+                cost = dp[k-1][j] + (seg - aim) ** 2 + pen
                 if cost < dp[k][i]:
                     dp[k][i] = cost
                     cut[k][i] = j
@@ -63,7 +69,7 @@ def split4(parts, lo=900, hi=1000):
         i = cut[k][i]
         idx.append(i)
     idx.reverse()
-    return [' '.join(ss[idx[k]:idx[k+1]]) for k in range(4)]
+    return [' '.join(c[0] for c in cs[idx[k]:idx[k+1]]) for k in range(4)]
 
 def build(html_path, meta, out_path):
     body = open(html_path, encoding='utf-8').read()
