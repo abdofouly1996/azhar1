@@ -18,6 +18,8 @@ ICONS = {
  'adab': '<path d="M4 19.5V6a2 2 0 0 1 2-2h9l5 5v10.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14.5 4v5.5H20"/><path d="M8 13h8M8 16.5h5"/>',
 }
 
+FOOT = '<p class="designer">تم التصميم بواسطة Abdulrahman El-Fouly</p>'
+
 SUBJECTS = [
  dict(key='fiqh',   name='الفقه',              icon='religion', color='#0f766e', book='الفقه الحنفي — الصف الأول الثانوي',              note='٣ حصص أسبوعيًا'),
  dict(key='tafsir', name='التفسير وعلوم القرآن', icon='quran',   color='#15803d', book='تيسير تفسير النسفي — الصف الأول الثانوي',        note='٢ حصتان أسبوعيًا'),
@@ -169,10 +171,12 @@ def build_index(lessons_by_key):
 
   <p class="note">الترتيب: المواد الشرعية الأول (الفقه، التفسير، الحديث، التوحيد والمنطق)، وبعدها العربي (النحو، الصرف، البلاغة، الأدب وفنون الكتابة). المواد اللي مكتوب عليها «قريبًا» لسه بتتجهز.</p>
   <p class="note">عدد الدروس المتاحة دلوقتي: %d درس.</p>
+
+  %s
 </main>
 </body>
 </html>
-""" % ('\n      '.join(cards), total)
+""" % ('\n      '.join(cards), total, FOOT)
     open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(
         HEAD % dict(title='مناهج الأزهر — أولى ثانوي بكالوريا أزهرية 2026/2027') + body)
 
@@ -224,11 +228,13 @@ def build_subject(s, lessons):
   %(lessons)s
 
   <p class="foot">الشرح من تأليفنا، مبني على الكتاب الرسمي المقرر من قطاع المعاهد الأزهرية للصف الأول الثانوي (نظام البكالوريا الأزهرية) ٢٠٢٦ / ٢٠٢٧.<br>الموقع مش بينشر ملفات الأزهر ولا بينقل نصوصها حرفيًا.</p>
+
+  %(foot)s
 </main>
 </body>
 </html>
 """ % dict(color=s['color'], icon=svg(s['icon'], 28), name=s['name'], count=len(lessons),
-           book=s['book'], lessons='\n\n  '.join(parts))
+           book=s['book'], lessons='\n\n  '.join(parts), foot=FOOT)
     open(os.path.join(ROOT, '%s.html' % s['key']), 'w', encoding='utf-8').write(
         HEAD % dict(title='%s — أولى ثانوي أزهر | مناهج الأزهر' % s['name']) + body)
 
@@ -259,6 +265,8 @@ def build_lesson(s, l, prev_l, next_l):
     <b>شرح من تأليفنا</b> مبني على الكتاب الرسمي المقرر من قطاع المعاهد الأزهرية — %(book)s — الصف الأول الثانوي، نظام البكالوريا الأزهرية ٢٠٢٦ / ٢٠٢٧.<br>
     الآيات القرآنية مكتوبة بضبط المصحف، والأحاديث معزوة لكتبها.
   </p>
+
+  %(foot)s
 </main>
 <script>window.QUIZ = %(quizjson)s;</script>
 <script src="player.js"></script>
@@ -267,7 +275,7 @@ def build_lesson(s, l, prev_l, next_l):
 </html>
 """ % dict(key=s['key'], sname=s['name'], unit=html.escape(l.get('unit', '')), n=l['n'],
            title=html.escape(l['title']), body=l['body'], player=PLAYER % dict(audio=l['audio']),
-           nav=navhtml, quiz=QUIZ, quizjson=quiz_js, book=s['book'])
+           nav=navhtml, quiz=QUIZ, quizjson=quiz_js, book=s['book'], foot=FOOT)
     open(os.path.join(ROOT, l['file']), 'w', encoding='utf-8').write(
         HEAD % dict(title='%s | %s — أولى ثانوي أزهر' % (l['title'], s['name'])) + body)
 

@@ -374,3 +374,10 @@ table.units td.ltr{direction:ltr;text-align:center;font-weight:700}
 .plan-row .k{flex:0 0 auto;font-weight:800;color:var(--brand2);font-size:12px;background:#e8f1f8;border-radius:8px;padding:2px 8px;margin-top:2px}
 .lesson.dim{opacity:.55;pointer-events:none}
 .badge.soon{background:#f1f5f9;color:#64748b}
+
+/* توقيع التصميم */
+.designer{
+  text-align:center;font-size:13px;font-weight:700;color:#4b5b70;
+  margin:20px 0 0;padding:12px 10px 20px;border-top:1px dashed var(--line);
+  direction:rtl;line-height:1.9;word-break:normal;overflow-wrap:anywhere
+}
