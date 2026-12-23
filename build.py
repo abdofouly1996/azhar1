@@ -70,6 +70,7 @@ def load_lessons(key):
         meta['body'] = render_ayat(open(body, encoding='utf-8').read()) if os.path.exists(body) else ''
         meta['file'] = '%s-%02d.html' % (key, meta['n'])
         meta['audio'] = 'audio/%s-%02d.mp3' % (key, meta['n'])
+        meta['has_audio'] = os.path.exists(os.path.join(ROOT, meta['audio']))
         out.append(meta)
     out.sort(key=lambda m: m['n'])
     return out
@@ -104,6 +105,17 @@ PLAYER = """  <section class="player">
       <button class="speed" id="speed">1×</button>
     </div>
     <audio id="audio" src="%(audio)s" preload="metadata"></audio>
+  </section>
+"""
+
+SOON_PLAYER = """  <section class="player soon">
+    <div class="top">
+      <span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h2.5a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM20 14h-2.5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1H19a1 1 0 0 0 1-1z"/></svg></span>
+      <div>
+        <b>الشرح الصوتي</b>
+        <small>الدرس ده الصوت بتاعه بيتسجّل دلوقتي، وهيتضاف هنا قريبًا. الشرح المكتوب كامل تحت.</small>
+      </div>
+    </div>
   </section>
 """
 
@@ -274,7 +286,7 @@ def build_lesson(s, l, prev_l, next_l):
 </body>
 </html>
 """ % dict(key=s['key'], sname=s['name'], unit=html.escape(l.get('unit', '')), n=l['n'],
-           title=html.escape(l['title']), body=l['body'], player=PLAYER % dict(audio=l['audio']),
+           title=html.escape(l['title']), body=l['body'], player=(PLAYER % dict(audio=l['audio'])) if l.get('has_audio') else SOON_PLAYER,
            nav=navhtml, quiz=QUIZ, quizjson=quiz_js, book=s['book'], foot=FOOT)
     open(os.path.join(ROOT, l['file']), 'w', encoding='utf-8').write(
         HEAD % dict(title='%s | %s — أولى ثانوي أزهر' % (l['title'], s['name'])) + body)
