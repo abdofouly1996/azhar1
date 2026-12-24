@@ -76,7 +76,8 @@
         var b = document.createElement('button');
         b.className = 'opt';
         b.type = 'button';
-        b.setAttribute('data-correct', oi === item.c ? '1' : '0');
+        var ci = (item.c === undefined ? item.a : item.c);
+        b.setAttribute('data-correct', oi === ci ? '1' : '0');
         b.innerHTML = '<span class="l">' + letters[di] + '</span><span>' + txt + '</span>';
         b.addEventListener('click', function(){ pick(q, item, b, opts); });
         opts.appendChild(b);
