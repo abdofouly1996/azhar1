@@ -33,6 +33,16 @@ SUBJECTS = [
  dict(key='mantiq', name='المنطق', icon='tawhid', color='#0891b2', book='تيسير شرح الملوي على السلم المنورق — الصف الأول الثانوي', note='ضمن التوحيد والمنطق'),
  dict(key='thaqafa', name='الثقافة الإسلامية', icon='religion', color='#7c2d12', book='الثقافة الإسلامية — الصف الأول الثانوي', note='مقرر إجباري'),
  dict(key='fiqh2', name='الفقه — تانية ثانوي', icon='religion', color='#115e59', book='المختار من الاختيار — الصف الثاني الثانوي', note='٣ حصص أسبوعيًا', grade=2, grade_label='الصف الثاني الثانوي', grade_short='تانية ثانوي'),
+ dict(key='tafsir2', name='التفسير وعلوم القرآن — تانية ثانوي', icon='quran', color='#15803d', book='تفسير النسفي — الصف الثاني الثانوي', note='حصتان أسبوعيًا', grade=2, grade_label='الصف الثاني الثانوي', grade_short='تانية ثانوي'),
+ dict(key='hadith2', name='الحديث وعلومه — تانية ثانوي', icon='hadith', color='#4f46e5', book='تيسير فتح المبدي — الصف الثاني الثانوي', note='حصتان أسبوعيًا', grade=2, grade_label='الصف الثاني الثانوي', grade_short='تانية ثانوي'),
+ dict(key='tawhid2', name='التوحيد — تانية ثانوي', icon='tawhid', color='#0e7490', book='التوحيد — الصف الثاني الثانوي', note='حصتان أسبوعيًا', grade=2, grade_label='الصف الثاني الثانوي', grade_short='تانية ثانوي'),
+ dict(key='nahw2', name='النحو — تانية ثانوي', icon='nahw', color='#b45309', book='شرح ابن عقيل — الصف الثاني الثانوي', note='حصتان أسبوعيًا', grade=2, grade_label='الصف الثاني الثانوي', grade_short='تانية ثانوي'),
+ dict(key='sarf2', name='الصرف — تانية ثانوي', icon='sarf', color='#9333ea', book='الصرف الميسر — الصف الثاني الثانوي', note='حصتان أسبوعيًا', grade=2, grade_label='الصف الثاني الثانوي', grade_short='تانية ثانوي'),
+ dict(key='balagha2', name='البلاغة — تانية ثانوي', icon='balagha', color='#be185d', book='البلاغة — الصف الثاني الثانوي', note='حصتان أسبوعيًا', grade=2, grade_label='الصف الثاني الثانوي', grade_short='تانية ثانوي'),
+ dict(key='adab2', name='الأدب والنصوص — تانية ثانوي', icon='adab', color='#1d4ed8', book='تاريخ الأدب العربي ونصوصه — الصف الثاني الثانوي', note='٣ حصص أسبوعيًا', grade=2, grade_label='الصف الثاني الثانوي', grade_short='تانية ثانوي'),
+ dict(key='mutalaa2', name='المطالعة والإنشاء — تانية ثانوي', icon='adab', color='#7c3aed', book='المطالعة والإنشاء — الصف الثاني الثانوي', note='٣ حصص أسبوعيًا', grade=2, grade_label='الصف الثاني الثانوي', grade_short='تانية ثانوي'),
+ dict(key='mantiq2', name='المنطق — تانية ثانوي', icon='tawhid', color='#0891b2', book='المنطق — الصف الثاني الثانوي', note='ضمن التوحيد والمنطق', grade=2, grade_label='الصف الثاني الثانوي', grade_short='تانية ثانوي'),
+ dict(key='thaqafa2', name='الثقافة الإسلامية — تانية ثانوي', icon='religion', color='#7c2d12', book='الثقافة الإسلامية — الصف الثاني الثانوي', note='مقرر إجباري', grade=2, grade_label='الصف الثاني الثانوي', grade_short='تانية ثانوي'),
 ]
 
 def svg(k, size=24):
