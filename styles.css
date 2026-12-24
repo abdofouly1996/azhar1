@@ -388,3 +388,9 @@ table.units td.ltr{direction:ltr;text-align:center;font-weight:700}
 .verses .v{font-size:15px;line-height:2.1;color:var(--ink)}
 .verses .v + .v{margin-top:2px}
 @media(max-width:560px){.verses .v{font-size:14px;line-height:2}}
+
+/* drills block: exercises from the book, deliberately outside the audio */
+.drills{background:#fffdf5;border:1px solid #f0e2bd;border-right:4px solid #d9a441;border-radius:14px;padding:14px 16px;margin:20px 0}
+.drills b{display:block;font-size:13px;font-weight:800;color:#8a6d1f;margin-bottom:8px}
+.drills p{font-size:14px;line-height:2;color:var(--ink);margin:0 0 8px}
+.drills p:last-child{margin-bottom:0}

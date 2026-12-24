@@ -12,6 +12,8 @@ ORD = {1:'الأول',2:'التاني',3:'التالت',4:'الرابع',5:'ال
 def blocks(body, with_aya=True):
     """يرجّع قطع نصية بالترتيب: عناوين، فقرات، عناصر قوائم، آيات، أحاديث، تعريفات."""
     out = []
+    # بلوك التدريبات مقصود إنه يبقى في الصفحة بس، مش في نص الصوت
+    body = re.sub(r'<div class="drills">.*?</div>', ' ', body, flags=re.S)
     # الآيات والأحاديث: نأخذ نصها كما هو
     for m in re.finditer(r'<div class="aya">.*?<div class="txt">(.*?)</div>.*?</div>|<h2>(.*?)</h2>|<p>(.*?)</p>|<li>(.*?)</li>|<div class="txt">(.*?)</div>|<div class="t">(.*?)</div>', body, re.S):
         txt = next((g for g in m.groups() if g), '')
