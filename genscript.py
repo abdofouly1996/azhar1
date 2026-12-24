@@ -103,7 +103,9 @@ def build(html_path, meta, out_path):
     return [len(s) for s in segs]
 
 if __name__ == '__main__':
-    for n in sys.argv[1:]:
-        meta = json.load(open('content/fiqh2/%s.json' % n, encoding='utf-8'))
-        lens = build('content/fiqh2/%s.html' % n, meta, 'content/fiqh2/%s.script.txt' % n)
-        print(n, lens, 'total', sum(lens))
+    subj = sys.argv[1]
+    for n in sys.argv[2:]:
+        base = 'content/%s/%s' % (subj, n)
+        meta = json.load(open(base + '.json', encoding='utf-8'))
+        lens = build(base + '.html', meta, base + '.script.txt')
+        print(subj, n, lens, 'total', sum(lens))
