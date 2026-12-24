@@ -32,6 +32,7 @@ SUBJECTS = [
  dict(key='mutalaa',name='المطالعة والإنشاء',    icon='adab',    color='#7c3aed', book='المطالعة والإنشاء — الصف الأول الثانوي',        note='٣ حصص أسبوعيًا'),
  dict(key='mantiq', name='المنطق', icon='tawhid', color='#0891b2', book='تيسير شرح الملوي على السلم المنورق — الصف الأول الثانوي', note='ضمن التوحيد والمنطق'),
  dict(key='thaqafa', name='الثقافة الإسلامية', icon='religion', color='#7c2d12', book='الثقافة الإسلامية — الصف الأول الثانوي', note='مقرر إجباري'),
+ dict(key='fiqh2', name='الفقه — تانية ثانوي', icon='religion', color='#115e59', book='المختار من الاختيار — الصف الثاني الثانوي', note='٣ حصص أسبوعيًا', grade=2, grade_label='الصف الثاني الثانوي', grade_short='تانية ثانوي'),
 ]
 
 def svg(k, size=24):
@@ -143,6 +144,7 @@ QUIZ = """  <section class="quiz" id="quiz">
 
 def build_index(lessons_by_key):
     cards = []
+    cards2 = []
     for s in SUBJECTS:
         ls = lessons_by_key.get(s['key'], [])
         avail = bool(ls)
@@ -151,11 +153,16 @@ def build_index(lessons_by_key):
         el = '<a class="card available" href="%s">' % href if avail else '<div class="card">'
         tag = '</a>' if avail else '</div>'
         info = ('%d درس · %s' % (len(ls), s['note'])) if avail else s['note']
-        cards.append(
+        (cards2 if s.get('grade') == 2 else cards).append(
             el + badge +
             '<span class="ico" style="color:%s">%s</span>' % (s['color'], svg(s['icon'])) +
             '<strong>%s</strong><small>%s</small>' % (s['name'], info) + tag)
     total = sum(len(v) for v in lessons_by_key.values())
+    sec2 = ''
+    if cards2:
+        sec2 = ('  <section style="margin-top:22px">\n'
+                '    <h2 class="sec-title">الصف الثاني الثانوي</h2>\n'
+                '    <div class="grid">\n      %s\n    </div>\n  </section>' % ('\n      '.join(cards2)))
     body = """<header class="appbar">
   <div class="brand">
     <span class="logo">أ</span>
@@ -173,11 +180,12 @@ def build_index(lessons_by_key):
   </section>
 
   <section>
-    <h2 class="sec-title">المواد (٨ مواد)</h2>
+    <h2 class="sec-title">الصف الأول الثانوي</h2>
     <div class="grid">
       %s
     </div>
   </section>
+  %s
 
   <section class="trust" style="margin-top:18px">
     <b>الموقع مفتوح مجانًا</b>
@@ -191,7 +199,7 @@ def build_index(lessons_by_key):
 </main>
 </body>
 </html>
-""" % ('\n      '.join(cards), total, FOOT)
+""" % ('\n      '.join(cards), sec2, total, FOOT)
     open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(
         HEAD % dict(title='مناهج الأزهر — أولى ثانوي بكالوريا أزهرية 2026/2027') + body)
 
@@ -250,6 +258,8 @@ def build_subject(s, lessons):
 </html>
 """ % dict(color=s['color'], icon=svg(s['icon'], 28), name=s['name'], count=len(lessons),
            book=s['book'], lessons='\n\n  '.join(parts), foot=FOOT)
+    if s.get('grade') == 2:
+        body = body.replace('الصف الأول الثانوي', s['grade_label']).replace('أولى ثانوي', s['grade_short'])
     open(os.path.join(ROOT, '%s.html' % s['key']), 'w', encoding='utf-8').write(
         HEAD % dict(title='%s — أولى ثانوي أزهر | مناهج الأزهر' % s['name']) + body)
 
@@ -291,6 +301,8 @@ def build_lesson(s, l, prev_l, next_l):
 """ % dict(key=s['key'], sname=s['name'], unit=html.escape(l.get('unit', '')), n=l['n'],
            title=html.escape(l['title']), body=l['body'], player=(PLAYER % dict(audio=l['audio'])) if l.get('has_audio') else SOON_PLAYER,
            nav=navhtml, quiz=QUIZ, quizjson=quiz_js, book=s['book'], foot=FOOT)
+    if s.get('grade') == 2:
+        body = body.replace('الصف الأول الثانوي', s['grade_label']).replace('أولى ثانوي', s['grade_short'])
     open(os.path.join(ROOT, l['file']), 'w', encoding='utf-8').write(
         HEAD % dict(title='%s | %s — أولى ثانوي أزهر' % (l['title'], s['name'])) + body)
 
