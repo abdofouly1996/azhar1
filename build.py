@@ -31,6 +31,7 @@ SUBJECTS = [
  dict(key='adab',   name='الأدب وفنون الكتابة',  icon='adab',    color='#1d4ed8', book='الأدب + المطالعة والإنشاء — الصف الأول الثانوي', note='٣ حصص أسبوعيًا'),
  dict(key='mutalaa',name='المطالعة والإنشاء',    icon='adab',    color='#7c3aed', book='المطالعة والإنشاء — الصف الأول الثانوي',        note='٣ حصص أسبوعيًا'),
  dict(key='mantiq', name='المنطق', icon='tawhid', color='#0891b2', book='تيسير شرح الملوي على السلم المنورق — الصف الأول الثانوي', note='ضمن التوحيد والمنطق'),
+ dict(key='thaqafa', name='الثقافة الإسلامية', icon='religion', color='#7c2d12', book='الثقافة الإسلامية — الصف الأول الثانوي', note='مقرر إجباري'),
 ]
 
 def svg(k, size=24):
