@@ -30,6 +30,7 @@ SUBJECTS = [
  dict(key='balagha',name='البلاغة',             icon='balagha', color='#be185d', book='البلاغة — الصف الأول الثانوي',                   note='٢ حصتان أسبوعيًا'),
  dict(key='adab',   name='الأدب وفنون الكتابة',  icon='adab',    color='#1d4ed8', book='الأدب + المطالعة والإنشاء — الصف الأول الثانوي', note='٣ حصص أسبوعيًا'),
  dict(key='mutalaa',name='المطالعة والإنشاء',    icon='adab',    color='#7c3aed', book='المطالعة والإنشاء — الصف الأول الثانوي',        note='٣ حصص أسبوعيًا'),
+ dict(key='mantiq', name='المنطق', icon='tawhid', color='#0891b2', book='تيسير شرح الملوي على السلم المنورق — الصف الأول الثانوي', note='ضمن التوحيد والمنطق'),
 ]
 
 def svg(k, size=24):
